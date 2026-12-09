@@ -1,4 +1,5 @@
-#include <ostream.hpp>
+#include <ostream.h>
+using namespace lstd;
 
 
 void setup () {
