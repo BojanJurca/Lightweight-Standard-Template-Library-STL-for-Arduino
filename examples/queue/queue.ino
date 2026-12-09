@@ -1,15 +1,6 @@
-#include <ostream.hpp>      // cout instance for Arduino
-
-/* place all the internal memory structures into PSRAM if it is installed on the bord
-    #define VECTOR_QUEUE_MEMORY_TYPE  PSRAM_MEM
-    bool psramused = psramInit ();
-*/
-/* define THROW_VECTOR_QUEUE_EXCEPTIONS if you want vectors and queues to throw exceptions in case of errors rather then reporting them through errorFlags () function
-    #define THROW_VECTOR_QUEUE_EXCEPTIONS 
-*/
-
-// Please note that queue is inherited from vector so everithing that works for vectors works for queues as well
-#include <queue.hpp>       // queues with error handling and ability to use PSRAM for Arduino
+#include <ostream.h>     // cout instance for Arduino
+#include <queue.h>       // queues with error handling and ability to use PSRAM for Arduino
+using namespace lstd;
 
 
 void setup () {
