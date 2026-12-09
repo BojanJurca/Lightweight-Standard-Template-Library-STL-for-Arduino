@@ -1,5 +1,6 @@
-#include <ostream.hpp>      // cout instance for Arduino
-#include <complex.hpp>      // complex numbers for Arduino
+#include <ostream.h>
+#include <complex.h>
+using namespace lstd;
 
 
 // Fast Fouriere Transform using Radix-2 algorithm with complexity of O (n log n), according to https://en.wikipedia.org/wiki/Cooley%E2%80%93Tukey_FFT_algorithm
