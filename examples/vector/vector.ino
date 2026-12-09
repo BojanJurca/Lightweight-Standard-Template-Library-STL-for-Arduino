@@ -1,15 +1,7 @@
-#include <ostream.hpp>      // cout instance for Arduino
-
-/* place all the internal memory structures into PSRAM if it is installed on the bord
-    #define VECTOR_QUEUE_MEMORY_TYPE  PSRAM_MEM
-    bool psramused = psramInit ();
-*/
-/* define THROW_VECTOR_QUEUE_EXCEPTIONS if you want vectors and queues to throw exceptions in case of errors rather then reporting them through errorFlags () function
-    #define THROW_VECTOR_QUEUE_EXCEPTIONS 
-*/
-
-#include <vector.hpp>       // vectors with error handling and ability to use PSRAM for Arduino
-#include <algorithm.hpp>    // find, heap sort for vectors, ... merge sort for lists
+#include <ostream.h>
+#include <vector.h>
+#include <algorithm.h>
+using namespace lstd;
 
 
 void setup () {
@@ -19,13 +11,12 @@ void setup () {
 
 
     // Create and initialize vector with some Fibonacci numbers
-    vector<int> Fibonacci ( { -1, 0, 1, 1, 2, 3, 5, 8 } );
+    vector<int> Fibonacci = { 1, 1, 2, 3, 5, 8 };
 
     // Reserve enough vector's memory ahead to prevent later allocations
     Fibonacci.reserve (8);
 
     // Perform some vector operations
-    Fibonacci.pop_front ();
     Fibonacci.push_back (13);
     Fibonacci.push_back (34);
 
@@ -42,7 +33,7 @@ void setup () {
     }
 
     // ... or check success of each individual vector operation
-    if (Fibonacci.push_back (21))
+    if (Fibonacci.push_back (21) != err_ok)
         cout << "err_bad_alloc\n"; // the only possible error for push_back () is err_bad_alloc
 
     cout << "The first element = " << Fibonacci.front () << endl;   // the first element in the vector
@@ -63,17 +54,17 @@ void setup () {
     // Display all the vector elements at once
     cout << Fibonacci << endl;
 
-    // algorith.hpp functions for vectors
+    // algorith.h functions for vectors
     auto m = max_element (Fibonacci.begin (), Fibonacci.end ());   // finding min, max elements
     if (m != Fibonacci.end ())                                     // if not empty
         cout << "Max element in the vector = " << *m << endl;
 
-    cout << "Heap-sorted: ";
+    cout << "Sorted: ";
     sort (Fibonacci.begin (), Fibonacci.end ());
     cout << Fibonacci << endl;
 
     // Empty the vector and release its memory
-    Fibonacci.clear (); // please note that AVR boards are not very good at releasing the memory
+    Fibonacci.clear ();
 }
 
 void loop () {
