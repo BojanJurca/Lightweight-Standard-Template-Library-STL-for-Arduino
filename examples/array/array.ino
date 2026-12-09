@@ -1,7 +1,7 @@
-#include <ostream.hpp>      // cout instance for Arduino
-
-#include <array.hpp>        // arrays for Arduino
-#include <algorithm.hpp>    // find, heap sort for vectors, ... merge sort for lists
+#include <ostream.h>
+#include <array.h>
+#include <algorithm.h>
+using namespace lstd;
 
 
 void setup () {
