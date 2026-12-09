@@ -1,13 +1,14 @@
-// #include <locale.hpp>       // locale for Arduino
-// #include <istream.hpp>      // cin instance for Arduino
-#include <ostream.hpp>      // cout instance for Arduino
-// #include <Cstring.hpp>      // C strings that use stack memory, with C++ operators, UTF-8 awareness and error handling for Arduino
-// #include <list.hpp>         // single linked lists with error handling and ability to use PSRAM for Arduino
-#include <vector.hpp>       // vectors with error handling and ability to use PSRAM for Arduino
-// #include <queue.hpp>        // queues with error handling and ability to use PSRAM for Arduino
-#include <Map.hpp>          // maps with error handling and ability to use PSRAM for Arduino
-// #include <algorithm.hpp>    // find, heap sort for vectors, ... merge sort for lists
-// #include <complex.hpp>      // complex numbers for Arduino
+// #include <locale.h>
+// #include <istream.h>
+#include <ostream.h>
+// #include <Cstring.h>
+// #include <list.h>
+#include <vector.h>
+// #include <queue.h>
+#include <map.h>
+// #include <algorithm.h>
+// #include <complex.h>
+using namespace lstd;
 
 
 void setup () {
@@ -17,10 +18,9 @@ void setup () {
 
 
     // Initialize vector with some Fibonacci numbers
-    vector<int> Fibonacci ( { -1, 0, 1, 1, 2, 3, 5 } );
+    vector<int> Fibonacci ( { 0, 1, 1, 2, 3, 5 } );
 
     // Perform some vector operations
-    Fibonacci.pop_front ();
     Fibonacci.push_back (13);
     Fibonacci.push_back (21);
 
@@ -51,7 +51,7 @@ void setup () {
     Fibonacci.clear (); // AVR boards are not very good at releasing the memory
 
     // Initialize map with some Morse codes
-    Map<char, String> Morse ({ {'A', "•–"}, {'B', "–•••"}, {'R', "•–•"}, {'D', "–••"}, {'U', "••–"}, {'I', "••"}, {'N', "–•"} });
+    lstd::map<char, String> Morse ({ {'A', "•–"}, {'B', "–•••"}, {'R', "•–•"}, {'D', "–••"}, {'U', "••–"}, {'I', "••"}, {'N', "–•"} });
 
     // Perform some map operations
     Morse ['O'] = "–––";
