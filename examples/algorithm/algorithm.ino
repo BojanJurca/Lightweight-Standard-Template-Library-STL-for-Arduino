@@ -1,8 +1,9 @@
-#include <ostream.hpp>      // cout instance for Arduino
-#include <array.hpp>        // arrays for Arduino
-#include <list.hpp>         // single linked lists with error handling and ability to use PSRAM for Arduino
-#include <vector.hpp>       // vectors with error handling and ability to use PSRAM for Arduino
-#include <algorithm.hpp>    // find, heap sort for vectors, ... merge sort for lists
+#include <ostream.h>
+#include <array.h>
+#include <list.h>
+#include <vector.h>
+#include <algorithm.h>
+using namespace lstd;
 
 
 void setup () {
