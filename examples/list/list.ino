@@ -1,15 +1,7 @@
-#include <ostream.hpp>      // cout instance for Arduino
-
-/* place all the internal memory structures into PSRAM if it is installed on the bord
-    #define LIST_MEMORY_TYPE          PSRAM_MEM
-    bool psramused = psramInit ();
-*/
-/* define THROW_LIST_EXCEPTIONS if you want lists to throw exceptions in case of errors rather then reporting them through errorFlags () function
-    #define THROW_LIST_EXCEPTIONS 
-*/
-
-#include <list.hpp>         // single linked lists with error handling and ability to use PSRAM for Arduino
-#include <algorithm.hpp>    // find, heap sort for vectors, ... merge sort for lists
+#include <ostream.h>
+#include <list.h>
+#include <algorithm.h>
+using namespace lstd;
 
 
 void setup () {
@@ -23,6 +15,9 @@ void setup () {
     // Perform some list operations
     Fibonacci.pop_front ();
     Fibonacci.push_back (13);
+    Fibonacci.push_back (34);
+    Fibonacci.pop_front ();
+    Fibonacci.pop_back ();
     Fibonacci.push_back (34);
 
     // Check if the list is in error state (after many operations) ...
@@ -61,7 +56,7 @@ void setup () {
     if (m != Fibonacci.end ())                                     // if not empty
         cout << "Max element in the list = " << *m << endl;
 
-    cout << "Merge-sorted: ";
+    cout << "Sorted: ";
     sort (Fibonacci.begin (), Fibonacci.end ());
     cout << Fibonacci << endl;
 
