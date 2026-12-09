@@ -1,6 +1,8 @@
-// #include <istream.hpp>      // cin instance for Arduino
-// #include <ostream.hpp>      // cout instance for Arduino
-#include <iostream.hpp>     // cin add cout
+// #include <istream.h>      // cin instance for Arduino
+// #include <ostream.h>      // cout instance for Arduino
+#include <iostream.h>     // cin add cout
+using namespace lstd;
+
 
 void setup () {
     
